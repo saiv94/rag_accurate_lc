@@ -1,0 +1,23 @@
+[project]
+name = "rag-accurate"
+version = "0.1.0"
+description = "Upload complex PDFs, extract them losslessly with a vision LLM, chunk + embed into a persistent vector DB, and chat over them with a ReAct agent."
+requires-python = ">=3.10"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn[standard]>=0.30",
+    "python-multipart>=0.0.9",
+    "openai>=1.30",
+    "PyMuPDF>=1.24",
+    "Pillow>=10.0",
+    "python-dotenv>=1.0",
+    "chromadb>=0.5.5",
+    "langgraph>=0.2.50",
+    "langchain-openai>=0.2.10",
+    "langchain-core>=0.3.20",
+    "langchain-text-splitters>=0.3.2",
+    "tiktoken>=0.8",
+]
+
+[tool.uv]
+package = false

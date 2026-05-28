@@ -1,0 +1,16 @@
+services:
+  rag-accurate:
+    # For Docker Hub, set IMAGE to your repo, e.g. IMAGE=youruser/rag-accurate:latest
+    image: ${IMAGE:-rag-accurate:latest}
+    build: .
+    ports:
+      - "8000:8000"
+    environment:
+      # Provided at runtime — never baked into the image.
+      - OPENAI_API_KEY=${OPENAI_API_KEY:?set OPENAI_API_KEY in your shell or .env}
+    volumes:
+      - rag-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  rag-data:
