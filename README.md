@@ -151,3 +151,12 @@ rag_accurate/
   document can remain stuck in the `running` state — there is currently no
   resume/reconcile on startup. Delete and re-upload it, or remove its folder
   under `data/docs/`.
+
+
+----
+docker run -d --name rag-accurate \
+    -p 8000:8000 \
+    -e OPENAI_API_KEY=sk-... \
+    -v rag-data:/app/data \
+    --restart unless-stopped \
+    saivignanlc/rag_accurate:may28
